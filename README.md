@@ -1,22 +1,20 @@
 # MQTTGuard
-
-![Python](https://img.shields.io/badge/Python-ML%20Pipeline-3776AB?logo=python&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-Random%20Forest-F7931E?logo=scikitlearn&logoColor=white)
 ![ESP32](https://img.shields.io/badge/ESP32-C%2B%2B%20Inference-E7352C?logo=espressif&logoColor=white)
 ![Wokwi](https://img.shields.io/badge/Wokwi-Simulation-7B61FF)
 ![MQTT](https://img.shields.io/badge/MQTT-Status%20Reporting-660066?logo=mqtt&logoColor=white)
+![Python](https://img.shields.io/badge/Python-ML%20Pipeline-3776AB?logo=python&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-Random%20Forest-F7931E?logo=scikitlearn&logoColor=white)
 
 **Lightweight detection of slow MQTT attacks, with consecutive alarm confirmation to reduce false alarms.**
 
-Built by **Ayati Rauthan · Ireshi Rawat · Pranav Tawakley**.
-
 **[Try the simulation on Wokwi →](https://wokwi.com/projects/478737844363875329)** · [Full experimental results](docs/research/RESULTS.md)
+<img width="1440" height="691" alt="image" src="https://github.com/user-attachments/assets/e20ef4fb-e527-48a4-9fc6-3469e8ea2679" />
 
 ## The Problem
 
 SlowITe is a low-rate denial-of-service attack that keeps MQTT connections occupied and consumes broker resources. A classifier can identify suspicious traffic, but treating every positive prediction as an alarm can interrupt normal operation with false alerts.
 
-**Can waiting for consecutive suspicious predictions reduce false alarms without missing too many attacks or delaying detection too much?**
+Can waiting for **consecutive suspicious predictions reduce false alarms** without missing too many attacks or delaying detection too much?
 
 ## The Solution
 
@@ -72,6 +70,7 @@ Only pure legitimate and pure SlowITe windows enter binary training and classifi
 ## Results and Experimental Findings
 
 ### 1. Two-window confirmation sharply reduced false alarms
+<img width="2024" height="990" alt="image" src="https://github.com/user-attachments/assets/dabfebc7-fa64-4e59-a0a6-eb0823dcc00a" />
 
 On **held-out capture 1**, the same classifier predictions produced:
 
@@ -86,15 +85,16 @@ On **held-out capture 1**, the same classifier predictions produced:
 
 Requiring three windows reduced alarm duration further, but missed more runs and increased delay. Fewer confirmed windows also need not mean fewer alarm starts: separated periods of confirmation can produce more individual starts.
 
-These figures use the current audit-v2 definitions. Delay is conditional on coverage, and mixed/unknown/other alarm starts are excluded from the benign-start count. [Numerical audit](docs/research/alarm_audit.csv)
 
 ### 2. The benefit depends on the traffic capture
+<img width="1820" height="1210" alt="image" src="https://github.com/user-attachments/assets/2c773941-e6fd-4022-9171-c35b65355e88" />
 
 The capture-1 classifier achieved **90.72% accuracy** and **87.47% SlowITe F1**. The separately trained reference model exported to Wokwi achieved **90.35% accuracy**, **100% precision**, **72.22% recall**, and **83.87% F1** on capture 4.
 
 On capture 4, immediate alerting already had zero benign starts. k=2 retained **12/12** observed runs but increased mean delay from **1.055 s to 3.555 s**; k=3 covered **10/12**. That capture has no adjacent pure-benign windows, so it cannot establish the general false-alarm benefit of consecutive confirmation.
 
 ### 3. Alternative policies offer different tradeoffs
+<img width="2404" height="982" alt="image" src="https://github.com/user-attachments/assets/b2cd168c-4b42-4bcf-9f2b-c125ed7dc5b8" />
 
 At the same **83/84 observed-run coverage** on capture 1:
 
@@ -107,6 +107,7 @@ At the same **83/84 observed-run coverage** on capture 1:
 Confidence accumulation reduced delay and benign time in alarm relative to k=2, but produced more alarm starts. **No policy was best on every measure.**
 
 ### 4. External testing exposed a generalization limit
+<img width="1337" height="1022" alt="image" src="https://github.com/user-attachments/assets/d0bf1fe7-dd4b-4181-bffb-d4d3b1e586f3" />
 
 The frozen reference model produced **zero benign alarms across 302,551 two-second windows** from an independent, approximately week-long MQTTset benign capture. It also produced no aggregate alarms in a controlled **120-second workload with 24 concurrent benign clients**.
 
@@ -115,8 +116,6 @@ However, on a supplementary external MQTT DoS recording, immediate alerting cove
 [Complete comparisons, sensitivity experiments, and external results](docs/research/RESULTS.md)
 
 ## Wokwi Demo
-
-[![MQTTGuard running on ESP32 with confirmation LEDs and serial output](docs/evidence/research_wokwi.png)](https://wokwi.com/projects/478737844363875329)
 
 1. Open the [Wokwi project](https://wokwi.com/projects/478737844363875329) and press **Start**.
 2. Keep **ACTUAL_MODEL** mode to run the classifier.
