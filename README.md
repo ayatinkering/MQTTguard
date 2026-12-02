@@ -7,7 +7,7 @@
 
 **Lightweight detection of slow MQTT attacks, with consecutive alarm confirmation to reduce false alarms.**
 
-**[Try the simulation on Wokwi →](https://wokwi.com/projects/478737844363875329)** · [Results and findings](#results-and-experimental-findings)
+**[Try the simulation on Wokwi →](https://wokwi.com/projects/478737844363875329)** · [Final report](deliverables/report/MQTTGuard_Final_Report.pdf) · [Results and findings](#results-and-experimental-findings)
 <img width="1440" height="691" alt="image" src="https://github.com/user-attachments/assets/e20ef4fb-e527-48a4-9fc6-3469e8ea2679" />
 
 ## The Problem
@@ -155,7 +155,7 @@ The timing measures simulated model execution, excluding preprocessing and netwo
 | [`scripts/research_core.py`](scripts/research_core.py) | Alarm policies and evaluation metrics |
 | [`scripts/run_extended_study.py`](scripts/run_extended_study.py) | Policy comparisons and supporting experiments |
 | [`firmware/wokwi_research/`](firmware/wokwi_research/) | Wokwi sketch, circuit, and dependencies |
-| [`deliverables/report/`](deliverables/report/) | Report source, required figures, and numerical alarm audit |
+| [`deliverables/report/`](deliverables/report/) | Final report PDF and numerical alarm audit |
 
 To make your own simulation, copy `sketch.ino`, `diagram.json`, and `libraries.txt` from `firmware/wokwi_research/` into a Wokwi ESP32 project.
 
