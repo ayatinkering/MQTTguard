@@ -19,9 +19,9 @@ def main():
     fn.argtypes=[ctypes.POINTER(ctypes.c_double),ctypes.POINTER(ctypes.c_uint32),ctypes.c_int,
                  ctypes.c_double,ctypes.c_double,ctypes.POINTER(ctypes.c_uint8),ctypes.POINTER(ctypes.c_uint32)]
     policies=[]
-    for fold in json.loads((ROOT/'docs/research/validation_frontiers.json').read_text()):
+    for fold in json.loads((ROOT/'reports/research/validation_frontiers.json').read_text()):
         policies += [r['policy'] for r in fold['selected'] if r['policy']['family']=='bounded_evidence']
-    ext=json.loads((ROOT/'docs/research/external_results.json').read_text())
+    ext=json.loads((ROOT/'reports/research/external_results.json').read_text())
     policies += [r['policy'] for r in ext['adaptation_validation_selection'] if r['policy']['family']=='bounded_evidence']
     checks=[];transitions=0
     for file in sorted(cache.glob('*.npz')):
@@ -48,7 +48,7 @@ def main():
     result={'score_policy_transitions':transitions,'label_or_event_disagreements':0,
             'host_state_bytes':dll.state_size(),'checks':checks,'edge_cases_passed':True,
             'scope':'Host-compiled actual evidence module; not an ESP32 timing or full target execution claim'}
-    (ROOT/'docs/research/evidence_cpp_parity.json').write_text(json.dumps(result,indent=2)+'\n')
+    (ROOT/'reports/research/evidence_cpp_parity.json').write_text(json.dumps(result,indent=2)+'\n')
     print('C++ evidence parity:',transitions,'transitions; zero discrepancies; state bytes:',dll.state_size())
 
 

@@ -13,7 +13,7 @@ from train_pipeline import ROOT, FEATURES, make_capture
 from research_core import as_arrays, apply_policy, audit, select_policies, key
 from mqttset_data import download, capture_from_packets, slice_capture
 
-OUT=ROOT/'docs/research'
+OUT=ROOT/'reports/research'
 CACHE=ROOT/'reports/research'
 
 
@@ -201,8 +201,8 @@ def stress_study(primary,adapted):
     if not (dest/'sessions.json').exists():
         import gzip,shutil
         dest.mkdir(parents=True,exist_ok=True)
-        manifest=json.loads((ROOT/'docs/evidence/benign_workload_sessions.json').read_text())
-        with gzip.open(ROOT/'docs/evidence/benign_workloads.pcap.gz','rb') as source,(dest/'legitimate_workloads.pcap').open('wb') as target:
+        manifest=json.loads((ROOT/'scripts/fixtures/benign_workload_sessions.json').read_text())
+        with gzip.open(ROOT/'scripts/fixtures/benign_workloads.pcap.gz','rb') as source,(dest/'legitimate_workloads.pcap').open('wb') as target:
             shutil.copyfileobj(source,target)
         assert hashlib.sha256((dest/'legitimate_workloads.pcap').read_bytes()).hexdigest()==manifest['pcap_sha256']
         dump(dest/'sessions.json',manifest)
@@ -228,8 +228,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--skip-sensitivity',action='store_true');parser.add_argument('--skip-stress',action='store_true')
     args=parser.parse_args();OUT.mkdir(exist_ok=True,parents=True);CACHE.mkdir(exist_ok=True,parents=True)
-    protocol=ROOT/'docs/EXTENDED_PROTOCOL.md'
-    dump(OUT/'study_manifest.json',{'protocol_sha256':hashlib.sha256(protocol.read_bytes()).hexdigest(),
+    dump(OUT/'study_manifest.json',{'protocol_source':'scripts/run_extended_study.py',
          'protocol_commit':'5f0c1e6','metric_version':2,'original_data_status':'exploratory extension; original outcomes previously inspected',
          'source_files':{str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in [Path(__file__),ROOT/'scripts/research_core.py',ROOT/'scripts/mqttset_data.py']}})
     primary=original_study()

@@ -6,3 +6,9 @@ __pycache__/
 .venv/
 # Rebuildable original browser bundle; the current research demo is tracked separately.
 firmware/wokwi/
+# Rebuildable firmware metadata and report compiler output
+firmware/wokwi_research/build.json
+*.aux
+*.log
+*.out
+*.synctex.gz

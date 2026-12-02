@@ -7,7 +7,7 @@
 
 **Lightweight detection of slow MQTT attacks, with consecutive alarm confirmation to reduce false alarms.**
 
-**[Try the simulation on Wokwi →](https://wokwi.com/projects/478737844363875329)** · [Full experimental results](docs/research/RESULTS.md)
+**[Try the simulation on Wokwi →](https://wokwi.com/projects/478737844363875329)** · [Results and findings](#results-and-experimental-findings)
 <img width="1440" height="691" alt="image" src="https://github.com/user-attachments/assets/e20ef4fb-e527-48a4-9fc6-3469e8ea2679" />
 
 ## The Problem
@@ -65,6 +65,8 @@ Feature extraction happens on the host. The ESP32 performs actual inference on p
 | Robustness evaluation | Rotate held-out capture, with separate training and validation captures |
 | Alarm evaluation | Benign alarm starts, time in alarm, observed-run coverage, and detection delay |
 
+The original dataset is MQTTEEB-D v2 by Aqachtoul et al. ([dataset](https://data.mendeley.com/datasets/jfttfjn6tr/2), CC BY 4.0).
+
 Only pure legitimate and pure SlowITe windows enter binary training and classification scoring. Mixed, unknown, and other-class windows are audited separately. Observed attack runs are derived from dataset labels; they are not independently timed physical attack sessions.
 
 ## Results and Experimental Findings
@@ -113,7 +115,7 @@ The frozen reference model produced **zero benign alarms across 302,551 two-seco
 
 However, on a supplementary external MQTT DoS recording, immediate alerting covered the scenario while k=2 and k=3 missed it. The external SlowITe recording spans less than one second and could not support the two-second temporal evaluation. Independent SlowITe validation therefore remains incomplete.
 
-[Complete comparisons, sensitivity experiments, and external results](docs/research/RESULTS.md)
+The experiment code is in [`scripts/run_extended_study.py`](scripts/run_extended_study.py).
 
 ## Wokwi Demo
 
@@ -142,23 +144,50 @@ However, on a supplementary external MQTT DoS recording, immediate alerting cove
 | Independently received MQTT status | **53 messages**, with zero checked discrepancies |
 | Simulated model-call time | Median **140 µs**, p95 **147 µs** |
 
-The timing measures simulated model execution, excluding preprocessing and network delivery. It is not a physical ESP32 benchmark. [Demo controls](docs/DEMO.md) · [Verification evidence](docs/evidence/README.md)
+The timing measures simulated model execution, excluding preprocessing and network delivery. It is not a physical ESP32 benchmark.
 
 ## Repository Guide
 
 | Path | Purpose |
 | --- | --- |
-| [`notebooks/MQTTGuard_ML_Colab.ipynb`](notebooks/MQTTGuard_ML_Colab.ipynb) | ML notebook; [version notes](docs/COLAB.md) |
+| [`notebooks/MQTTGuard_ML_Colab.ipynb`](notebooks/MQTTGuard_ML_Colab.ipynb) | Download, train, and evaluate the model |
 | [`scripts/train_pipeline.py`](scripts/train_pipeline.py) | Feature extraction, training, and C++ export |
 | [`scripts/research_core.py`](scripts/research_core.py) | Alarm policies and evaluation metrics |
 | [`scripts/run_extended_study.py`](scripts/run_extended_study.py) | Policy comparisons and supporting experiments |
 | [`firmware/wokwi_research/`](firmware/wokwi_research/) | Wokwi sketch, circuit, and dependencies |
-| [`docs/research/`](docs/research/) | Saved results and numerical audits |
+| [`deliverables/report/`](deliverables/report/) | Report source, required figures, and numerical alarm audit |
 
-For dataset preparation and reproduction, see [Methodology](docs/METHODOLOGY.md). To make your own simulation, copy `sketch.ino`, `diagram.json`, and `libraries.txt` from `firmware/wokwi_research/` into a Wokwi ESP32 project.
+To make your own simulation, copy `sketch.ino`, `diagram.json`, and `libraries.txt` from `firmware/wokwi_research/` into a Wokwi ESP32 project.
 
 ## Limitations and Future Work
 
 **k=2 offered a useful balance in the main experiment, not a universal optimum.** The original captures share one testbed/day, and the extended original-data analyses are exploratory. Independent attack sessions, live traffic integration, and physical ESP32 measurements are the next steps.
 
 The project's contribution is the implemented MQTT detection pipeline and its measured alarm tradeoffs, building on established Random Forest and sequential confirmation techniques.
+
+## Reproduce the Experiments
+
+Requires Python, `g++`, and internet access for the datasets.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.lock
+python scripts/download_dataset.py
+python scripts/inspect_dataset.py
+python scripts/train_pipeline.py
+python -m pytest scripts -q
+```
+
+Training saves model artifacts to `reports/experiment/` and numerical results to `reports/results/`. Raw downloads and generated results are ignored by Git.
+
+For the extended policy comparisons, independent dataset evaluation, and C++ policy checks:
+
+```bash
+python scripts/mqttset_data.py
+python scripts/run_extended_study.py
+python scripts/verify_evidence_policy.py
+python scripts/bundle_research_firmware.py
+```
+
+Extended outputs are saved to `reports/research/`. The recorded benign fixture in `scripts/fixtures/` allows replay without capturing new traffic. The bundled Wokwi project can be run directly without retraining.

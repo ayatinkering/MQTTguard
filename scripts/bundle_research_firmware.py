@@ -8,7 +8,7 @@ from train_pipeline import ROOT
 
 
 def main():
-    selection=json.loads((ROOT/'docs/research/validation_frontiers.json').read_text())[0]['selected']
+    selection=json.loads((ROOT/'reports/research/validation_frontiers.json').read_text())[0]['selected']
     policy=next(r['policy'] for r in selection if r['policy']['family']=='bounded_evidence')
     h=policy['h'];decay=policy['decay']
     source=ROOT/'firmware/mqttguard';fw=ROOT/'firmware/research';out=ROOT/'firmware/wokwi_research'

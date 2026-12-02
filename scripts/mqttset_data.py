@@ -43,7 +43,7 @@ def download():
     manifest={'dataset':'MQTTset','version':5,'source':'https://www.kaggle.com/datasets/cnrieiit/mqttset',
               'paper':'https://doi.org/10.3390/s20226578','license':'CC BY-NC-SA 4.0 per Kaggle metadata; publisher README contains a conflicting Apache software license statement',
               'files':entries,'label_scope':'Known benign file and SlowITe scenario file; no invented packet-level attack labels'}
-    target=ROOT/'docs/research';target.mkdir(parents=True,exist_ok=True)
+    target=ROOT/'reports/research';target.mkdir(parents=True,exist_ok=True)
     (target/'external_manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     return dest
 

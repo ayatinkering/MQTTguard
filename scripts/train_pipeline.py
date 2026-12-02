@@ -154,7 +154,7 @@ def verify_export(model, imp, captures, out):
 def main():
     out=ROOT/'reports/experiment'; out.mkdir(parents=True,exist_ok=True)
     fw=ROOT/'firmware/mqttguard';fw.mkdir(parents=True,exist_ok=True)
-    results_dir=ROOT/'docs/results';results_dir.mkdir(parents=True,exist_ok=True)
+    results_dir=ROOT/'reports/results';results_dir.mkdir(parents=True,exist_ok=True)
     captures={i:make_capture(ROOT/f'data/raw/MQTTEEB-D_dataset_loop_{i}.csv',i) for i in range(1,5)}
     for cap in captures.values():
         with (out/f'capture_{cap["id"]}_windows.csv').open('w',newline='') as stream:
