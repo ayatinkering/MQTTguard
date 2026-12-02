@@ -7,7 +7,7 @@
 
 **Lightweight detection of slow MQTT attacks, with consecutive alarm confirmation to reduce false alarms.**
 
-**[Try the simulation on Wokwi →](https://wokwi.com/projects/478737844363875329)** · [Final report](deliverables/report/MQTTGuard_Final_Report.pdf) · [Results and findings](#results-and-experimental-findings)
+[Try the simulation on Wokwi →](https://wokwi.com/projects/478737844363875329)
 <img width="1440" height="691" alt="image" src="https://github.com/user-attachments/assets/e20ef4fb-e527-48a4-9fc6-3469e8ea2679" />
 
 ## The Problem
